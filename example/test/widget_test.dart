@@ -26,6 +26,9 @@ class MockPlatformWebViewController extends PlatformWebViewController {
   Future<void> loadHtmlString(String html, {String? baseUrl}) async {}
 
   @override
+  Future<void> loadRequest(LoadRequestParams params) async {}
+
+  @override
   Future<void> setPlatformNavigationDelegate(
     PlatformNavigationDelegate handler,
   ) async {}
@@ -40,7 +43,21 @@ class MockPlatformNavigationDelegate extends PlatformNavigationDelegate {
   ) async {}
 
   @override
+  Future<void> setOnPageStarted(PageEventCallback onPageStarted) async {}
+
+  @override
   Future<void> setOnPageFinished(PageEventCallback onPageFinished) async {}
+
+  @override
+  Future<void> setOnProgress(ProgressCallback onProgress) async {}
+
+  @override
+  Future<void> setOnWebResourceError(
+    WebResourceErrorCallback onWebResourceError,
+  ) async {}
+
+  @override
+  Future<void> setOnHttpError(HttpResponseErrorCallback onHttpError) async {}
 }
 
 class MockPlatformWebViewWidget extends PlatformWebViewWidget {
@@ -92,6 +109,6 @@ void main() {
       ),
       findsOneWidget,
     );
-    expect(find.byType(EmbedWebView), findsOneWidget);
+    expect(find.byType(EmbedWebView), findsNWidgets(2));
   });
 }
